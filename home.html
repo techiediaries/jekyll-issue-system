@@ -1,0 +1,1099 @@
+---
+layout: null
+title: WebTutPro - رحلة الوعي والارتقاء
+permalink: /home/
+---
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }}</title>
+    
+    <!-- Google Fonts: Playfair Display for artistic English only. Arabic uses fast system fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,900&display=swap" rel="stylesheet">
+    
+    <!-- Required Script -->
+    <script src="https://ahmedbouchefra.com/assets/js/bootstrap.js" async defer></script>
+
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-paper: #f4f1eb;
+            --text-ink: #111111;
+            --text-gray: #555555;
+            --border-heavy: 4px solid var(--text-ink);
+            --border-light: 1px solid var(--text-ink);
+            
+            /* System fonts for native FB-like rendering */
+            --font-sys: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-en-art: 'Playfair Display', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            font-family: var(--font-sys);
+            font-size: 15px; /* Standard FB mobile base size */
+            line-height: 1.4;
+            overflow-x: hidden;
+            /* No smooth scrolling or transitions per "no animation" rule */
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        /* LTR Navigation */
+        nav.magazine-nav {
+            direction: ltr;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-bottom: var(--border-heavy);
+            font-family: var(--font-sys);
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            background: var(--bg-paper);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-family: var(--font-en-art);
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        .nav-issue {
+            font-family: var(--font-en-art);
+            font-style: italic;
+            font-size: 14px;
+            color: var(--text-ink);
+            border: 1px solid var(--text-ink);
+            padding: 4px 12px;
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- Hero Editorial Spread --- */
+        .hero-spread {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            border-bottom: var(--border-heavy);
+            padding-bottom: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .hero-text-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .artistic-en-label {
+            font-family: var(--font-en-art);
+            direction: ltr;
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-title {
+            font-family: var(--font-sys);
+            font-size: clamp(24px, 6vw, 36px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .hero-desc {
+            font-size: 15px;
+            font-family: var(--font-sys);
+            color: var(--text-gray);
+            max-width: 600px;
+        }
+
+        .hero-img-col {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-img-col img {
+            width: 100%;
+            height: 600px;
+            border: var(--border-light);
+        }
+
+        /* --- Section Headers --- */
+        .section-header {
+            margin-bottom: 2rem;
+            position: relative;
+            padding-top: 1rem;
+            border-top: var(--border-light);
+        }
+
+        .section-watermark {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            direction: ltr;
+            font-family: var(--font-en-art);
+            font-style: italic;
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(0,0,0,0.04);
+            letter-spacing: -1px;
+            white-space: nowrap;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .section-header-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: end;
+        }
+
+        .section-title {
+            font-family: var(--font-sys);
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section-quote {
+            font-family: var(--font-sys);
+            font-size: 15px;
+            color: var(--text-gray);
+            border-right: 3px solid var(--text-ink);
+            padding-right: 12px;
+        }
+
+        /* --- ARTISTIC BACKGROUND WATERMARKS --- */
+        .bg-art-text {
+            position: absolute;
+            font-family: var(--font-en-art);
+            font-style: italic;
+            font-weight: 900;
+            color: rgba(0,0,0,0.03);
+            pointer-events: none;
+            user-select: none;
+            direction: ltr;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        .bg-art-massive {
+            font-size: clamp(6rem, 15vw, 16rem);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            letter-spacing: -4px;
+        }
+
+        .bg-art-vertical {
+            font-size: clamp(4rem, 8vw, 8rem);
+            transform-origin: left top;
+            transform: rotate(-90deg) translateX(-100%);
+            left: -20px;
+            top: 100%;
+            letter-spacing: -2px;
+        }
+
+        .bg-art-horizontal {
+            font-size: clamp(5rem, 10vw, 12rem);
+            top: 10%;
+            left: -5%;
+            letter-spacing: -4px;
+        }
+
+        /* --- MAGAZINE LAYOUT VARIATIONS --- */
+        
+        .layout-hero-block, .layout-classic-grid, .layout-list-view, .layout-masonry-alt {
+            position: relative;
+        }
+        
+        .main-story, .side-stories, .grid-item, .list-item, .masonry-item {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Layout A: Hero Block (1 Large, 3 Small) */
+        .layout-hero-block {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1rem;
+            margin-bottom: 5rem;
+        }
+        .layout-hero-block .main-story {
+            grid-row: span 3;
+            border: var(--border-light);
+            padding: 1rem;
+        }
+        .layout-hero-block .main-story img {
+            height: 400px;
+            margin-bottom: 1rem;
+        }
+        .layout-hero-block .side-story {
+            display: flex;
+            gap: 1rem;
+            border-bottom: var(--border-light);
+            padding-bottom: 1rem;
+        }
+        .layout-hero-block .side-story img {
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Layout B: Classic 4-Column Grid */
+        .layout-classic-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 5rem;
+        }
+        .layout-classic-grid .grid-item {
+            border-top: 2px solid var(--text-ink);
+            padding-top: 1rem;
+        }
+        .layout-classic-grid .grid-item img {
+            aspect-ratio: 4/3;
+            margin-bottom: 1rem;
+        }
+
+        /* Layout C: List View with Massive Numbers */
+        .layout-list-view {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin-bottom: 5rem;
+            border-top: var(--border-heavy);
+        }
+        .layout-list-view .list-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 200px;
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: var(--border-light);
+            align-items: center;
+        }
+        .list-item-num {
+            font-family: var(--font-en-art);
+            font-size: 36px;
+            font-style: italic;
+            color: var(--text-gray);
+            direction: ltr;
+            text-align: center;
+        }
+        .list-item img {
+            width: 100%;
+            height: 120px;
+        }
+
+        /* Layout D: Alternating Masonry-ish */
+        .layout-masonry-alt {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+        .layout-masonry-alt .masonry-item:nth-child(even) {
+            margin-top: 4rem;
+        }
+        .layout-masonry-alt .masonry-item img {
+            aspect-ratio: 16/9;
+            margin-bottom: 1rem;
+            border: var(--border-light);
+        }
+
+        /* Typography Utilities for Cards */
+        .card-category {
+            font-family: var(--font-sys);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-gray);
+            margin-bottom: 4px;
+            direction: ltr;
+            text-align: left;
+        }
+        .card-title {
+            font-family: var(--font-sys);
+            font-size: 16px;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        /* Article Links List */
+        .article-list {
+            list-style: none;
+            margin-top: 12px;
+            padding: 0;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+        }
+        
+        .article-list li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-right: 16px;
+        }
+
+        .article-list li::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--text-ink);
+            /* Square marker for a sharper, authoritative editorial feel */
+        }
+
+        .article-list a {
+            color: var(--text-ink);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.4;
+            display: inline-block;
+            padding: 2px 6px;
+            margin-right: -6px; /* Offset padding to keep text aligned */
+            border-bottom: 2px solid rgba(17, 17, 17, 0.1); /* Subtle affordance */
+        }
+
+        .article-list a:hover,
+        .article-list a:active {
+            background-color: var(--text-ink);
+            color: var(--bg-paper);
+            border-bottom-color: var(--text-ink);
+            /* Instant high-contrast inversion triggers the psychological urge to click */
+        }
+
+        /* --- NAVIGATION MENU --- */
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            direction: rtl; /* Read Arabic naturally right-to-left */
+            margin: 0 1rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-ink);
+            text-decoration: none;
+            font-family: var(--font-sys);
+            font-weight: 700;
+            font-size: 14px;
+            padding: 4px 8px;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--text-ink);
+            color: var(--bg-paper);
+        }
+
+        /* --- PROMO CARD --- */
+        .promo-card-wrapper {
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .promo-card {
+            border: var(--border-heavy);
+            padding: 3rem;
+            background-color: var(--text-ink);
+            color: var(--bg-paper);
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .promo-card .artistic-en-label {
+            color: rgba(244, 241, 235, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-title {
+            font-family: var(--font-ar-serif);
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--bg-paper);
+        }
+
+        .promo-desc {
+            font-family: var(--font-sys);
+            font-size: 15px;
+            color: rgba(244, 241, 235, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-benefits {
+            list-style: none;
+            padding: 0;
+            border-top: 1px solid rgba(244, 241, 235, 0.2);
+            padding-top: 1.5rem;
+        }
+
+        .promo-benefits li {
+            position: relative;
+            padding-right: 20px;
+            margin-bottom: 12px;
+            font-family: var(--font-sys);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .promo-benefits li::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            background-color: var(--bg-paper);
+        }
+
+        .promo-btn {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            border: none;
+            padding: 14px 28px;
+            font-family: var(--font-sys);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 1rem;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .promo-btn:hover,
+        .promo-btn:active {
+            background-color: #ffffff;
+            color: var(--text-ink);
+        }
+
+        /* --- FOOTER --- */
+        .site-footer {
+            background-color: var(--text-ink);
+            color: var(--bg-paper);
+            padding: 5rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+            margin-top: 4rem;
+        }
+
+        .footer-watermark {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-en-art);
+            font-size: clamp(6rem, 15vw, 15rem);
+            font-weight: 900;
+            font-style: italic;
+            color: rgba(244, 241, 235, 0.04);
+            pointer-events: none;
+            user-select: none;
+            direction: ltr;
+            white-space: nowrap;
+            z-index: 0;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-title {
+            font-family: var(--font-sys);
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 2.5rem);
+            line-height: 1.2;
+        }
+
+        .footer-desc {
+            font-family: var(--font-sys);
+            color: rgba(244, 241, 235, 0.7);
+            font-size: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .footer-form {
+            display: flex;
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid var(--bg-paper);
+            margin-top: 1rem;
+        }
+
+        .footer-input {
+            flex-grow: 1;
+            background: transparent;
+            border: none;
+            color: var(--bg-paper);
+            padding: 14px 16px;
+            font-family: var(--font-sys);
+            font-size: 15px;
+            outline: none;
+        }
+
+        .footer-input::placeholder {
+            color: rgba(244, 241, 235, 0.4);
+        }
+
+        .footer-submit {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            border: none;
+            padding: 14px 28px;
+            font-family: var(--font-sys);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .footer-submit:hover,
+        .footer-submit:active {
+            background-color: #ffffff;
+        }
+
+        .footer-bottom {
+            position: relative;
+            z-index: 1;
+            margin-top: 6rem;
+            text-align: center;
+            font-family: var(--font-sys);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(244, 241, 235, 0.3);
+            direction: ltr;
+            border-top: 1px solid rgba(244, 241, 235, 0.1);
+            padding-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .layout-classic-grid { grid-template-columns: repeat(2, 1fr); }
+            .section-header-content { grid-template-columns: 1fr; gap: 1rem; }
+            .section-quote { border-right: none; border-top: 4px solid var(--text-ink); padding-right: 0; padding-top: 1rem; }
+            .promo-card { grid-template-columns: 1fr; gap: 2rem; padding: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            
+            nav.magazine-nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: space-between;
+                gap: 0;
+            }
+
+            .nav-menu {
+                width: 100%;
+                overflow-x: auto;
+                padding-top: 12px;
+                padding-bottom: 8px;
+                margin: 0;
+                justify-content: flex-start;
+                border-top: 1px solid rgba(17, 17, 17, 0.1);
+                margin-top: 12px;
+            }
+
+            .hero-spread { 
+                grid-template-columns: 1fr; 
+                gap: 1.25rem;
+                margin-bottom: 2rem;
+                padding-bottom: 1.5rem;
+            }
+            .hero-img-col img { height: 260px; }
+            
+            .section-header { margin-bottom: 1.5rem; }
+            .section-title { font-size: 22px; }
+            
+            /* Tighten all layout blocks */
+            .layout-hero-block,
+            .layout-classic-grid,
+            .layout-list-view,
+            .layout-masonry-alt { 
+                margin-bottom: 2.5rem; 
+                gap: 1rem; 
+            }
+
+            .layout-hero-block { grid-template-columns: 1fr; }
+            .layout-hero-block .main-story img { height: 220px; }
+            
+            .layout-list-view { margin-bottom: 2.5rem; }
+            .layout-list-view .list-item { 
+                grid-template-columns: 50px 1fr;
+                gap: 0.75rem;
+                padding: 1rem 0;
+            }
+            .layout-list-view .list-item img { display: none; }
+            .list-item-num { font-size: 28px; }
+            
+            .layout-masonry-alt { grid-template-columns: 1fr; }
+            .layout-masonry-alt .masonry-item:nth-child(even) { margin-top: 0; }
+            
+            /* Footer mobile */
+            .site-footer { padding: 4rem 1rem 1.5rem; margin-top: 2rem; }
+            .footer-form { flex-direction: column; border: none; gap: 0.5rem; }
+            .footer-input { border: 1px solid var(--bg-paper); text-align: center; }
+            .footer-submit { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LTR Navigation for global structure -->
+    <nav class="magazine-nav">
+        <div class="nav-brand">The Journey</div>
+        <ul id="dynamic-nav-menu" class="nav-menu">
+            <!-- Menu injected via JS -->
+        </ul>
+        <div class="nav-issue" id="nav-issue-label">ISSUE N° —</div>
+    </nav>
+
+    <div class="container" id="app-root">
+        <!-- Content dynamically injected here -->
+        <h2 style="text-align: center; margin-top: 10vh; font-family: var(--font-sys); font-size: 16px;">LOADING EDITORIAL...</h2>
+    </div>
+
+    <!-- Minimalistic Artistic Footer -->
+    <footer class="site-footer" id="newsletter-footer">
+        <div class="footer-watermark">THE BOOK</div>
+        <div class="footer-content">
+            <div class="artistic-en-label" style="color: var(--bg-paper); margin-bottom: 0;">EXCLUSIVE</div>
+            <h2 class="footer-title">انضم إلى النخبة</h2>
+            <p class="footer-desc">اشترك في القائمة البريدية الآن واحصل على نسختك المجانية من كتابنا الأخير مباشرة في صندوق الوارد الخاص بك.</p>
+            
+            <form class="footer-form" onsubmit="event.preventDefault();">
+                <input type="email" placeholder="أدخل بريدك الإلكتروني..." required class="footer-input">
+                <button type="submit" class="footer-submit">احصل على الكتاب</button>
+            </form>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 The Journey Magazine. All Rights Reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * CAPACITOR STUBS
+         */
+        const CapacitorApp = {
+            exitApp: () => console.log('[Capacitor Stub] Exit App Called'),
+            getLaunchUrl: async () => ({ url: '' })
+        };
+        const CapacitorDevice = {
+            getInfo: async () => ({ platform: 'web', isVirtual: false })
+        };
+
+        const CONFIG = {
+            BASE_URL: 'https://webtutpro.com',
+            JSON_URL: '/assets/issues/current.json',
+            
+            // Data-driven Top Menu
+            SITE_MENU: [
+                { label: "الرئيسية", url: "#" },
+                { label: "المقالات", url: "#articles" },
+                { label: "الكتب والإصدارات", url: "#books" },
+                { label: "من نحن", url: "#about" }
+            ],
+
+            // Data-driven Promo Card
+            PROMO_CARD: {
+                tag: "VIP BENEFITS",
+                title: "ارتقِ برحلتك. كن من النخبة.",
+                description: "لا تكتفِ بالقراءة السطحية. اشترك الآن في النشرات البريدية والإشعارات لفتح المحتوى المحفوظ والمزايا الحصرية.",
+                benefits: [
+                    "نسخة مجانية من أحدث كتبنا المدفوعة فور اشتراكك.",
+                    "محتوى خاص محفوظ (Reserved Content) للمشتركين فقط.",
+                    "إشعارات فورية للوصول المبكر لأهم المقالات."
+                ],
+                cta_text: "احصل على مزاياك الآن"
+            },
+
+            FALLBACK: {
+                "intro": {
+                    "tag": "Mission Statement",
+                    "title_prefix": "لسنا مجرد مدونة.",
+                    "title_suffix": "نحن خريطة لطريقك القادم.",
+                    "description": "في عصر يغرق بالمعلومات، نقدم لك الحكمة. صمم هذا الموقع ليأخذك في رحلة متكاملة تبدأ من فهم ذاتك، وتنتهي باستيعاب أسرار الوجود.",
+                    "background_image": "/assets/img/islands/featured_global.jpg"
+                },
+                "stages": [
+                    {
+                        "tag_ar": "المرحلة الأولى", "tag_en": "Stage I: The Origin", "title": "قبل أن تقود العالم، قد نفسك", "quote": "السفينة التي لا تعرف وجهتها لا تخدمها أي رياح. ابدأ من الداخل.",
+                        "categories": [
+                            {"key": "self_healing", "images": ["/assets/img/islands/self-healing.jpg"]},
+                            {"key": "body_health", "images": ["/assets/img/islands/body-health.jpg"]},
+                            {"key": "health_nutrition", "images": ["/assets/img/islands/health-nutrition.jpg"]},
+                            {"key": "health_experts", "images": ["/assets/img/islands/health-experts.jpg"]}
+                        ]
+                    },
+                    {
+                        "tag_ar": "المرحلة الثانية", "tag_en": "Stage II: The Arsenal", "title": "المعرفة هي الذخيرة", "quote": "الحماس وحده لا يكفي. أنت بحاجة إلى أدوات.",
+                        "categories": [
+                            {"key": "education", "images": ["/assets/img/islands/education.jpg"]},
+                            {"key": "tools", "images": ["/assets/img/islands/tools.jpg"]},
+                            {"key": "entrepreneurship", "images": ["/assets/img/islands/entrepreneurship.jpg"]},
+                            {"key": "self_development", "images": ["/assets/img/islands/self-development.jpg"]}
+                        ]
+                    },
+                    {
+                        "tag_ar": "المرحلة الثالثة", "tag_en": "Stage III: The Frontier", "title": "المستقبل لا ينتظر أحد", "quote": "العالم القديم يحتضر. الجديد يُكتب الآن.",
+                        "categories": [
+                            {"key": "tech", "images": ["/assets/img/islands/tech.jpg"]},
+                            {"key": "ai", "images": ["/assets/img/islands/ai.jpg"]},
+                            {"key": "cybersecurity", "images": ["/assets/img/islands/cybersecurity.jpg"]},
+                            {"key": "tech_tools", "images": ["/assets/img/islands/tools.jpg"]}
+                        ]
+                    },
+                    {
+                        "tag_ar": "المرحلة الرابعة", "tag_en": "Stage IV: The Beyond", "title": "الحكمة هي الغاية", "quote": "ما فائدة سرعة الوصول إذا كنت تركض في الاتجاه الخاطئ؟",
+                        "categories": [
+                            {"key": "philosophy", "images": ["/assets/img/islands/philosophy.jpg"]},
+                            {"key": "religion", "images": ["/assets/img/islands/religion.jpg"]},
+                            {"key": "afterlife", "images": ["/assets/img/islands/afterlife.jpg"]},
+                            {"key": "culture", "images": ["/assets/img/islands/culture.jpg"]}
+                        ]
+                    }
+                ]
+            }
+        };
+
+        function generateMockArticles(key) {
+            const genericTitles = [
+                "دليلك الشامل للبدء من الصفر",
+                "أهم ٥ أخطاء يجب تجنبها في هذه المرحلة",
+                "كيف تبني استراتيجية فعالة ومستدامة؟",
+                "نظرة عميقة على التوجهات الحديثة",
+                "قصص نجاح وتطبيقات عملية",
+                "ما لم يخبروك به عن هذا المجال",
+                "أدوات وتكتيكات تضاعف نتائجك"
+            ];
+            
+            const count = Math.floor(Math.random() * 3) + 2; 
+            const shuffled = genericTitles.sort(() => 0.5 - Math.random());
+            
+            return shuffled.slice(0, count).map(title => ({
+                title: title,
+                url: "#article-" + Math.random().toString(36).substr(2, 5)
+            }));
+        }
+
+        function getImageUrl(path, key) {
+            if (!path) return `https://placehold.co/800x600/eeeeee/111111?text=${key}`;
+            return path.startsWith('/') ? `${CONFIG.BASE_URL}${path}` : path;
+        }
+
+        function renderArticleList(articles) {
+            if (!articles || articles.length === 0) return '';
+            const listItems = articles.map(art => `<li><a href="${art.url}">${art.title}</a></li>`).join('');
+            return `<ul class="article-list">${listItems}</ul>`;
+        }
+
+        function renderNavMenu(menuData) {
+            const menuContainer = document.getElementById('dynamic-nav-menu');
+            if (!menuContainer || !menuData) return;
+            
+            menuContainer.innerHTML = menuData.map(item => `
+                <li><a href="${item.url}">${item.label}</a></li>
+            `).join('');
+        }
+
+        function renderPromoCard(promoData) {
+            if (!promoData) return '';
+            
+            const benefitsHtml = promoData.benefits.map(b => `<li>${b}</li>`).join('');
+            
+            return `
+                <div class="promo-card-wrapper">
+                    <div class="bg-art-text bg-art-horizontal" style="top: -20%;">EXCLUSIVE</div>
+                    <div class="promo-card">
+                        <div>
+                            <div class="artistic-en-label">${promoData.tag}</div>
+                            <h2 class="promo-title">${promoData.title}</h2>
+                            <p class="promo-desc">${promoData.description}</p>
+                            <a href="#newsletter-footer" class="promo-btn">${promoData.cta_text}</a>
+                        </div>
+                        <div>
+                            <ul class="promo-benefits">
+                                ${benefitsHtml}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHeroSpread(intro) {
+            const imgUrl = getImageUrl(intro.background_image, 'Global');
+            return `
+                <section class="hero-spread">
+                    <div class="bg-art-text bg-art-massive" style="top: 50%;">PROLOGUE</div>
+                    <div class="hero-text-col">
+                        <div class="artistic-en-label">${intro.tag || 'EDITORIAL'}</div>
+                        <h1 class="hero-title">${intro.title_prefix} <br> ${intro.title_suffix}</h1>
+                        <p class="hero-desc">${intro.description}</p>
+                    </div>
+                    <div class="hero-img-col">
+                        <img src="${imgUrl}" alt="Hero Editorial">
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderSectionHeader(stage) {
+            return `
+                <div class="section-header">
+                    <div class="section-watermark">${stage.tag_en}</div>
+                    <div class="section-header-content">
+                        <h2 class="section-title">${stage.title}</h2>
+                        <blockquote class="section-quote">${stage.quote}</blockquote>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLayoutA(categories) {
+            if (!categories || categories.length === 0) return '';
+            const main = categories[0];
+            const sides = categories.slice(1, 4);
+
+            let sideHtml = sides.map(cat => `
+                <article class="side-story">
+                    <img src="${getImageUrl(cat.images[0], cat.key)}" alt="${cat.key}">
+                    <div>
+                        <div class="card-category">CATEGORY / ${cat.name_ar || cat.key.replace('_', ' ')}</div>
+                        <h3 class="card-title">${cat.name_ar || cat.key.replace('_', ' ')}</h3>
+                        ${renderArticleList(cat.articles)}
+                    </div>
+                </article>
+            `).join('');
+
+            return `
+                <div class="layout-hero-block">
+                    <div class="bg-art-text bg-art-vertical">FEATURED</div>
+                    <article class="main-story">
+                        <img src="${getImageUrl(main.images[0], main.key)}" alt="${main.key}">
+                        <div class="card-category">FEATURED / ${main.name_ar || main.key.replace('_', ' ')}</div>
+                        <h3 class="card-title" style="font-size: 20px;">${main.name_ar || main.key.replace('_', ' ')}</h3>
+                        ${renderArticleList(main.articles)}
+                    </article>
+                    <div class="side-stories">
+                        ${sideHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderLayoutB(categories) {
+            let html = categories.map(cat => `
+                <article class="grid-item">
+                    <img src="${getImageUrl(cat.images[0], cat.key)}" alt="${cat.key}">
+                    <div class="card-category">${cat.name_ar || cat.key.replace('_', ' ')}</div>
+                    <h3 class="card-title">${cat.name_ar || cat.key.replace('_', ' ')}</h3>
+                    ${renderArticleList(cat.articles)}
+                </article>
+            `).join('');
+            return `
+                <div class="layout-classic-grid">
+                    <div class="bg-art-text bg-art-horizontal">COLLECTION</div>
+                    ${html}
+                </div>
+            `;
+        }
+
+        function renderLayoutC(categories) {
+            let html = categories.map((cat, index) => `
+                <article class="list-item">
+                    <div class="list-item-num">0${index + 1}</div>
+                    <div>
+                        <div class="card-category">INDEX / ${cat.name_ar || cat.key.replace('_', ' ')}</div>
+                        <h3 class="card-title" style="font-size: 18px;">${cat.name_ar || cat.key.replace('_', ' ')}</h3>
+                        ${renderArticleList(cat.articles)}
+                    </div>
+                    <img src="${getImageUrl(cat.images[0], cat.key)}" alt="${cat.key}">
+                </article>
+            `).join('');
+            return `
+                <div class="layout-list-view">
+                    <div class="bg-art-text bg-art-vertical" style="left: auto; right: 0; transform-origin: right top; transform: rotate(90deg) translateX(100%);">CATALOGUE</div>
+                    ${html}
+                </div>
+            `;
+        }
+
+        function renderLayoutD(categories) {
+            let html = categories.slice(0, 4).map(cat => `
+                <article class="masonry-item">
+                    <img src="${getImageUrl(cat.images[0], cat.key)}" alt="${cat.key}">
+                    <div class="card-category">ARCHIVE / ${cat.name_ar || cat.key.replace('_', ' ')}</div>
+                    <h3 class="card-title" style="font-size: 20px;">${cat.name_ar || cat.key.replace('_', ' ')}</h3>
+                    ${renderArticleList(cat.articles)}
+                </article>
+            `).join('');
+            return `
+                <div class="layout-masonry-alt">
+                    <div class="bg-art-text bg-art-massive" style="top: 25%;">ARCHIVES</div>
+                    ${html}
+                </div>
+            `;
+        }
+
+        function buildMagazine(data) {
+            const root = document.getElementById('app-root');
+            let content = '';
+
+            // Bridge plugin output (posts) to template expectation (articles).
+            // Also promote the first post's image to be the category cover.
+            if (data.stages) {
+                data.stages.forEach(stage => {
+                    (stage.categories || []).forEach(cat => {
+                        if (cat.posts && cat.posts.length > 0) {
+                            cat.articles = cat.posts;
+                            const coverImg = cat.posts.find(p => p.image);
+                            if (coverImg) cat.images = [coverImg.image];
+                        }
+                        if (!cat.articles || cat.articles.length === 0) {
+                            cat.articles = generateMockArticles(cat.key);
+                        }
+                    });
+                });
+            }
+
+            // 1. Build Hero
+            if(data.intro) {
+                content += renderHeroSpread(data.intro);
+            }
+
+            // 1.5 Inject Promo Card right after Hero
+            content += renderPromoCard(CONFIG.PROMO_CARD);
+
+            // 2. Build Stages with alternating layouts to avoid boredom
+            const layouts = [renderLayoutA, renderLayoutB, renderLayoutC, renderLayoutD];
+            
+            if(data.stages) {
+                data.stages.forEach((stage, index) => {
+                    content += renderSectionHeader(stage);
+                    const layoutRenderer = layouts[index % layouts.length];
+                    content += layoutRenderer(stage.categories || []);
+                });
+            }
+
+            root.innerHTML = content;
+        }
+
+        function hasPostsInData(data) {
+            if (!data || !data.stages) return false;
+            return data.stages.some(stage =>
+                (stage.categories || []).some(cat =>
+                    (cat.posts || []).length > 0
+                )
+            );
+        }
+
+        async function fetchJSON(url) {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json();
+        }
+
+        function applyData(data) {
+            if (data.menu && data.menu.length) renderNavMenu(data.menu);
+            if (data.issue && data.issue.number) {
+                const n = String(data.issue.number).padStart(2, '0');
+                document.getElementById('nav-issue-label').textContent = `ISSUE N° ${n}`;
+            } else {
+                document.getElementById('nav-issue-label').textContent = 'LATEST';
+            }
+            buildMagazine(data);
+        }
+
+        async function initApp() {
+            renderNavMenu(CONFIG.SITE_MENU);
+
+            // Level 1: try the current issue JSON (only exists if posts are tagged)
+            try {
+                const data = await fetchJSON(CONFIG.JSON_URL);
+                if (hasPostsInData(data)) {
+                    applyData(data);
+                    return;
+                }
+                console.info('No issue posts found in current.json, falling back to home_structure.');
+            } catch (e) {
+                console.info('current.json unavailable, falling back to home_structure.', e.message);
+            }
+
+            // Level 2: fall back to home_structure.json (latest posts by stage)
+            try {
+                const data = await fetchJSON('/assets/home_structure.json');
+                if (hasPostsInData(data)) {
+                    applyData(data);
+                    return;
+                }
+                console.info('No posts in home_structure.json, using hardcoded fallback.');
+            } catch (e) {
+                console.info('home_structure.json unavailable, using hardcoded fallback.', e.message);
+            }
+
+            // Level 3: hardcoded editorial fallback
+            applyData(CONFIG.FALLBACK);
+        }
+
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>

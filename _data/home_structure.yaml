@@ -1,0 +1,66 @@
+# ============================================================
+# home_structure.yaml — Magazine Stage & Category Structure
+# ============================================================
+# This file defines the editorial structure of your magazine.
+# Each stage maps to a visual section. Each category maps to a
+# bucket of posts. The issues_json.rb plugin reads this and
+# injects real posts from each `issue: N`-tagged post.
+#
+# REQUIRED FIELDS per category:
+#   key      — must match the Jekyll category assigned to posts
+#   name_ar  — display label (Arabic or any language)
+#   images   — fallback cover image if no post has an image
+#
+# Add as many stages and categories as you need.
+# ============================================================
+
+intro:
+  tag: "بيان المهمة"
+  title_prefix: "عنوان رئيسي"
+  title_suffix: "عنوان فرعي"
+  description: "وصف قصير للموقع أو المجلة."
+  background_image: "/assets/img/hero.jpg"
+  roadmap_button: "ابدأ الآن"
+
+stages:
+  - id: "stage-1"
+    tag_ar: "المرحلة الأولى"
+    tag_en: "Stage I"
+    title: "عنوان المرحلة الأولى"
+    quote: "\"اقتباس ملهم للمرحلة.\""
+    theme: "light"
+    categories:
+      - key: category_one
+        name_ar: "الفئة الأولى"
+        images:
+          - "/assets/img/category-one.jpg"
+      - key: category_two
+        name_ar: "الفئة الثانية"
+        images:
+          - "/assets/img/category-two.jpg"
+    roadmap_item:
+      number: "01"
+      title: "المرحلة الأولى"
+      subtitle: "وصف قصير"
+      color_class: "text-blue-500"
+
+  - id: "stage-2"
+    tag_ar: "المرحلة الثانية"
+    tag_en: "Stage II"
+    title: "عنوان المرحلة الثانية"
+    quote: "\"اقتباس ملهم للمرحلة.\""
+    theme: "dark"
+    categories:
+      - key: category_three
+        name_ar: "الفئة الثالثة"
+        images:
+          - "/assets/img/category-three.jpg"
+      - key: category_four
+        name_ar: "الفئة الرابعة"
+        images:
+          - "/assets/img/category-four.jpg"
+    roadmap_item:
+      number: "02"
+      title: "المرحلة الثانية"
+      subtitle: "وصف قصير"
+      color_class: "text-indigo-500"
